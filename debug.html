@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Movimientos - Condimentos Fabri</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Movimientos</h1>
+
+    <div class="filtros">
+      <label>Desde: <input id="date-start" type="date"></label>
+      <label>Hasta: <input id="date-end" type="date"></label>
+      <button id="btn-week">Última semana</button>
+      <button id="btn-search">Buscar</button>
+    </div>
+
+    <div id="estado">Cargando últimos registros...</div>
+
+    <div id="lista-movimientos"></div>
+
+    <div class="center">
+      <button id="btn-more" style="display:none;">Cargar más</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { bindUi, initDefault } from './js/app.js';
+    bindUi();
+    initDefault();
+  </script>
+</body>
+</html>

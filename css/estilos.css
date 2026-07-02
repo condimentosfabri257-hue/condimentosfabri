@@ -1,0 +1,65 @@
+:root{
+  --bg:#f6faf6;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --brand-green:#0f7a2f;
+  --brand-green-2:#1a9a3f;
+  --brand-orange:#f18a2d;
+  --radius:12px;
+  --soft-shadow: 0 10px 30px rgba(15,30,20,0.06);
+}
+
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; margin:0;background:linear-gradient(180deg,var(--bg),#f0fbf0);}
+.container-fluid.app-main{max-width:1180px;margin:22px auto;padding:0 18px}
+
+/* Header */
+.brand-header{background:linear-gradient(90deg,#fff, #fbfffb); padding:14px 0; border-bottom:1px solid rgba(10,20,10,0.04)}
+.brand-left{display:flex;align-items:center;gap:14px}
+.brand-left img{width:62px;height:62px;object-fit:contain;border-radius:10px;box-shadow:0 6px 18px rgba(12,60,20,0.08);background:transparent;padding:6px}
+.brand-text .title{font-weight:800;font-size:16px;color:var(--brand-green)}
+.brand-text .subtitle{font-size:12px;color:var(--muted)}
+
+/* Header controls */
+.header-controls{gap:10px}
+.search-wrap{position:relative;width:420px}
+.search-wrap .search-icon{position:absolute;left:12px;top:10px;color:#9aa6b2}
+.search-wrap input{padding-left:38px;border-radius:10px;height:40px;border:1px solid rgba(10,20,10,0.06)}
+
+/* Filters card */
+.filters-card{border-radius:12px;background:var(--card);box-shadow:var(--soft-shadow);border:none}
+.filters-card .form-label{font-size:11px;color:var(--muted)}
+
+/* Metric cards */
+.metric-card{border-radius:12px;background:linear-gradient(180deg,#fff,#fbfffb);box-shadow:var(--soft-shadow);display:flex;flex-direction:column;gap:6px;padding:14px}
+.metric-card .muted{font-size:11px;color:var(--muted);font-weight:700}
+.metric-card .metric-value{font-size:20px;font-weight:800}
+
+/* Tabs */
+.pro-tabs .nav-link{border-radius:10px;color:var(--muted);border:1px solid transparent}
+.pro-tabs .nav-link.active{background:linear-gradient(90deg,var(--brand-green),var(--brand-green-2));color:#fff;border-color:rgba(0,0,0,0.03)}
+
+/* Table */
+.tabulator .tabulator-header{background:transparent;border-bottom:0;padding:12px}
+.tabulator .tabulator-row:hover{background:linear-gradient(90deg,#fbfff9,#f2fff2)}
+.tabulator .tabulator-cell{padding:10px}
+
+/* Contable table */
+.reporte-contable{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(10,50,20,0.04)}
+.reporte-contable thead th{background:linear-gradient(90deg,var(--brand-green),var(--brand-green-2));color:white;padding:14px 12px;font-weight:800;text-align:center}
+.reporte-contable tbody td{padding:12px 10px;border-bottom:1px solid #eef6ef;font-size:13px}
+.reporte-contable .col-vendedor{font-weight:700;color:#12381a}
+.reporte-contable .text-right{text-align:right}
+.reporte-contable .total-row{background:linear-gradient(90deg,var(--brand-green-2),#0b57c5);color:white;font-weight:800}
+.reporte-contable .total-final{font-weight:900}
+
+/* Buttons */
+.btn-ghost{background:transparent;border:1px solid rgba(10,20,10,0.04);color:var(--muted)}
+.btn-success{background:linear-gradient(90deg,var(--brand-green),var(--brand-green-2));border:none;color:#fff}
+
+/* Small screens */
+@media (max-width:900px){
+  .search-wrap{width:180px}
+  .header-controls{flex-wrap:wrap}
+  .filters-card{overflow-x:auto}
+}

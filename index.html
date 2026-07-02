@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Condimentos Fabri — Panel</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Tabulator -->
+  <link href="https://unpkg.com/tabulator-tables@5.5.0/dist/css/tabulator_bootstrap5.min.css" rel="stylesheet">
+
+  <!-- Flatpickr -->
+  <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet">
+
+  <!-- Custom -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="brand-header">
+    <div class="container-fluid d-flex align-items-center gap-3">
+      <div class="brand-left d-flex align-items-center gap-3">
+        <img id="brand-logo" src="assets/ais.png" alt="Fabri" onerror="this.onerror=null;this.src='ic_logo.png'" style="height:48px"/>
+        <div class="brand-text">
+          <div class="title">Condimentos Fabri</div>
+          <div class="subtitle">Panel de operaciones · Pro</div>
+        </div>
+      </div>
+
+      <div class="ms-auto header-controls d-flex align-items-center gap-2">
+        <div class="search-wrap">
+          <i class="bi bi-search search-icon"></i>
+          <input id="global-search" class="form-control" placeholder="Buscar cliente, id, vendedor..." />
+        </div>
+
+        <button id="btn-toggle-filters" class="btn btn-outline-secondary btn-sm" title="Mostrar/ocultar filtros"><i class="bi bi-funnel"></i></button>
+        <button id="btn-refresh" class="btn btn-ghost btn-sm" title="Actualizar"><i class="bi bi-arrow-clockwise"></i></button>
+        <button id="btn-export-excel" class="btn btn-success btn-sm" title="Exportar Excel"><i class="bi bi-file-earmark-excel"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-fluid app-main">
+    <div class="row gx-4">
+      <div class="col-12">
+        <div id="filters-bar" class="filters-card card p-3 shadow-sm mb-3">
+          <div class="d-flex flex-wrap gap-3 align-items-end">
+            <div>
+              <label class="form-label small mb-1">Rango</label>
+              <input id="date-range" class="form-control form-control-sm" placeholder="Desde — Hasta" />
+            </div>
+
+            <div>
+              <label class="form-label small mb-1">Agrupar</label>
+              <select id="report-granularity" class="form-select form-select-sm">
+                <option value="weekly" selected>Semanal</option>
+                <option value="monthly">Mensual</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label small mb-1">Sync</label>
+              <div><input id="filter-sync" class="form-check-input" type="checkbox" /></div>
+            </div>
+
+            <div>
+              <label class="form-label small mb-1">Aprobadas</label>
+              <div><input id="filter-aprobadas" class="form-check-input" type="checkbox" /></div>
+            </div>
+
+            <div>
+              <label class="form-label small mb-1">Estado</label>
+              <select id="filter-estado" class="form-select form-select-sm"><option value="">Todos</option></select>
+            </div>
+
+            <div>
+              <label class="form-label small mb-1">Tipo</label>
+              <select id="filter-tipo" class="form-select form-select-sm"><option value="">Todos</option></select>
+            </div>
+
+            <div class="ms-auto d-flex gap-2">
+              <button id="btn-apply" class="btn btn-primary btn-sm">Aplicar</button>
+              <button id="btn-reset" class="btn btn-outline-secondary btn-sm">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="col-12">
+        <div class="row g-3 mb-3">
+          <div class="col-sm-4">
+            <div class="metric-card card p-3">
+              <small class="muted">TOTAL ENTREGADO</small>
+              <div class="metric-value text-success" id="total-entregado">₡0</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="metric-card card p-3">
+              <small class="muted">TOTAL RECIBIDO</small>
+              <div class="metric-value text-danger" id="total-recibido">₡0</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="metric-card card p-3">
+              <small class="muted">DIFERENCIA</small>
+              <div class="metric-value" id="total-diferencia">₡0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="col-12 mb-2">
+        <ul class="nav nav-tabs pro-tabs">
+          <li class="nav-item"><button class="nav-link active" id="tab-general">Reporte General</button></li>
+          <li class="nav-item"><button class="nav-link" id="tab-contable">Reporte Contable</button></li>
+        </ul>
+      </div>
+
+      <!-- Main table -->
+      <div class="col-12" id="view-general">
+        <div class="card shadow-sm">
+          <div id="main-table" class="p-3"></div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <div id="estado" class="small text-muted">—</div>
+            <div><button id="btn-more" class="btn btn-outline-primary btn-sm" style="display:none">Cargar más</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contable -->
+      <div class="col-12" id="view-contable" style="display:none">
+        <div class="card shadow-sm p-3">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0 fw-bold">REPORTE DE CAMBIOS</h5>
+            <span id="badge-total" class="badge bg-primary">0</span>
+          </div>
+          <h6 class="mb-3 text-center fw-semibold" id="reporte-titulo">REPORTE — MENSUAL</h6>
+          <div id="reporte-contable" class="table-responsive"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer small text-center text-muted py-3">
+    Condimentos Fabri · © <span id="anio"></span>
+  </footer>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/tabulator-tables@5.5.0/dist/js/tabulator.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.9/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.9/plugin/advancedFormat.js"></script>
+  <script>dayjs.extend(window.dayjs_plugin_advancedFormat);</script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- app logic -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
